@@ -1,29 +1,38 @@
+
 <?php
 session_start();
 
+// Check login session
 if (!isset($_SESSION['role'])) {
-    header('Location: ../auth/login.php');
-    exit;
+    header("Location: /login.php");
+    exit();
 }
 
-$role = strtolower((string) ($_SESSION['role'] ?? ''));
+// Get user role
+$role = strtolower(trim((string) $_SESSION['role']));
 
+// Redirect to the correct dashboard
 switch ($role) {
+
     case 'user':
-        header('Location: user_dashboard.php');
-        exit;
+        header("Location: /user_dashboard.php");
+        exit();
+
     case 'surveyor':
-        header('Location: surveyor_dashboard.php');
-        exit;
+        header("Location: /surveyor_dashboard.php");
+        exit();
+
     case 'official':
-        header('Location: official_dashboard.php');
-        exit;
+        header("Location: /official_dashboard.php");
+        exit();
+
     case 'admin':
-        header('Location: admin_dashboard.php');
-        exit;
+        header("Location: /admin_dashboard.php");
+        exit();
+
     default:
-        header('Location: ../auth/login.php');
-        exit;
+        session_unset();
+        session_destroy();
+        header("Location: /login.php");
+        exit();
 }
-
-
