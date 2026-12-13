@@ -2,18 +2,14 @@
 <?php
 session_start();
 
-// Check login session
 if (!isset($_SESSION['role'])) {
     header("Location: /login.php");
     exit();
 }
 
-// Get user role
 $role = strtolower(trim((string) $_SESSION['role']));
 
-// Redirect to the correct dashboard
 switch ($role) {
-
     case 'user':
         header("Location: /user_dashboard.php");
         exit();
