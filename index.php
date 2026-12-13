@@ -1,34 +1,33 @@
-
 <?php
 session_start();
 
 if (!isset($_SESSION['role'])) {
-    header("Location: /login.php");
+    header("Location: login.php");
     exit();
 }
 
-$role = strtolower(trim((string) $_SESSION['role']));
-
-switch ($role) {
-    case 'user':
-        header("Location: /user_dashboard.php");
-        exit();
-
-    case 'surveyor':
-        header("Location: /surveyor_dashboard.php");
-        exit();
-
-    case 'official':
-        header("Location: /official_dashboard.php");
-        exit();
+switch ($_SESSION['role']) {
 
     case 'admin':
-        header("Location: /admin_dashboard.php");
-        exit();
+        header("Location: official_dashboard.php");
+        break;
+
+    case 'user':
+        header("Location: user_dashboard.php");
+        break;
+
+    case 'surveyor':
+        header("Location: surveyor_dashboard.php");
+        break;
+
+    case 'official':
+        header("Location: official_dashboard.php");
+        break;
 
     default:
-        session_unset();
-        session_destroy();
-        header("Location: /login.php");
-        exit();
+        header("Location: login.php");
+        break;
 }
+
+exit();
+?>
